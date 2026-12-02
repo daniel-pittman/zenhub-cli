@@ -29,7 +29,7 @@ Before installing, ensure you have these dependencies:
 
 | Dependency | Purpose | Installation |
 |------------|---------|--------------|
-| **bash** | Shell (v4.0+) | Pre-installed on macOS/Linux |
+| **bash** | Shell (3.2 or newer; the `/bin/bash` that ships with macOS works) | Pre-installed on macOS/Linux |
 | **curl** | HTTP requests | Pre-installed on most systems |
 | **jq** | JSON processing | `brew install jq` or `apt install jq` |
 | **git** | Repository detection | `brew install git` or `apt install git` |
