@@ -46,6 +46,7 @@ The interactive `@claude` bot is available for maintainer-triggered triage. **On
 - The MCP server's GraphQL-direct surface lives in `zh_api.py` (config / auth / repo+workspace resolution / transport) and `zh_graphql_ops.py` (queries and mutations). New MCP tools that need direct GraphQL access should follow that split — keep query strings + business logic in `zh_graphql_ops`, route every API call through `RepoContext.query` so the unit tests can mock at one place.
 - Personal identifiers (real ticket numbers, org names, paths) don't belong in the repo. The agent file at `agents/zenhub.md` is a deliberately generic template.
 - Updates to commands should be reflected in `README.md`, `CLAUDE.md`, and `agents/zenhub.md` together — they all describe the same surface from different angles.
+- `zh` must keep running under bash 3.2, because its `#!/bin/bash` shebang selects the 3.2 that macOS ships. Avoid bash 4 features: associative arrays (`declare -A`), `mapfile`/`readarray`, case conversion with `${var,,}` or `${var^^}`, and namerefs. Under `set -u`, expand a possibly empty array as `${arr[@]+"${arr[@]}"}`, since 3.2 treats `"${arr[@]}"` of an empty array as unbound. To check a change, put `/bin/bash` first on `PATH` and run the suite: the test runner invokes `bash` from `PATH`.
 
 ## Running the tests locally
 
