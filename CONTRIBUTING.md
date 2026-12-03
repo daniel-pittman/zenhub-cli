@@ -15,7 +15,7 @@ Open a regular [GitHub issue](https://github.com/daniel-pittman/zenhub-cli/issue
    - `bash -n zh`
    - `python -m py_compile mcp_server.py zh_api.py zh_graphql_ops.py similarity.py`
    - `python -m pytest tests/`
-3. Open the PR against `develop`. The `main` branch only receives release PRs from `develop` (it's the stable line that the tags point at).
+3. Open the PR against `develop`. The `main` branch only receives release PRs from `develop` (it's the stable line that the tags point at). A release bumps `VERSION` and `CITATION.cff` together, setting the citation's `version` and `date-released`; `tests/test_citation_cff.py` fails while the two versions differ, because Zenodo copies CITATION.cff into the DOI record it mints for each release.
 4. Address review feedback. Once approved and CI passes, a maintainer will merge.
 
 The first time an outside contributor opens a PR, GitHub holds Actions execution pending maintainer approval — this is the "Require approval for all outside collaborators" gate documented in [`SECURITY.md` §1](SECURITY.md). The PR is fine; it just may sit briefly before workflows start.
@@ -46,6 +46,7 @@ The interactive `@claude` bot is available for maintainer-triggered triage. **On
 - The MCP server's GraphQL-direct surface lives in `zh_api.py` (config / auth / repo+workspace resolution / transport) and `zh_graphql_ops.py` (queries and mutations). New MCP tools that need direct GraphQL access should follow that split — keep query strings + business logic in `zh_graphql_ops`, route every API call through `RepoContext.query` so the unit tests can mock at one place.
 - Personal identifiers (real ticket numbers, org names, paths) don't belong in the repo. The agent file at `agents/zenhub.md` is a deliberately generic template.
 - Updates to commands should be reflected in `README.md`, `CLAUDE.md`, and `agents/zenhub.md` together — they all describe the same surface from different angles.
+- `zh` must keep running under bash 3.2, because its `#!/bin/bash` shebang selects the 3.2 that macOS ships. Avoid bash 4 features: associative arrays (`declare -A`), `mapfile`/`readarray`, case conversion with `${var,,}` or `${var^^}`, and namerefs. Under `set -u`, expand a possibly empty array as `${arr[@]+"${arr[@]}"}`, since 3.2 treats `"${arr[@]}"` of an empty array as unbound. To check a change, put `/bin/bash` first on `PATH` and run the suite: the test runner invokes `bash` from `PATH`.
 
 ## Running the tests locally
 

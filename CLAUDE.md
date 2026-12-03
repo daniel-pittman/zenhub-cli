@@ -271,6 +271,7 @@ zenhub-cli/
 ├── SECURITY.md         # Security posture
 ├── LICENSE             # MIT license
 ├── VERSION             # Current version number
+├── CITATION.cff        # Citation metadata (Zenodo DOI source); version bumps with VERSION
 └── .github/workflows/  # CI + Claude review workflows
 ```
 

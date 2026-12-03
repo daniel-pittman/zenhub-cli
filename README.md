@@ -29,7 +29,7 @@ Before installing, ensure you have these dependencies:
 
 | Dependency | Purpose | Installation |
 |------------|---------|--------------|
-| **bash** | Shell (v4.0+) | Pre-installed on macOS/Linux |
+| **bash** | Shell (3.2 or newer; the `/bin/bash` that ships with macOS works) | Pre-installed on macOS/Linux |
 | **curl** | HTTP requests | Pre-installed on most systems |
 | **jq** | JSON processing | `brew install jq` or `apt install jq` |
 | **git** | Repository detection | `brew install git` or `apt install git` |
@@ -1139,6 +1139,10 @@ Security issues go through [`SECURITY.md`](SECURITY.md), not the public tracker.
 ## License
 
 This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+
+## Citing
+
+If you use `zh` in research or teaching, cite it with the metadata in [`CITATION.cff`](CITATION.cff). GitHub's "Cite this repository" button, in the About panel, formats it as APA or BibTeX.
 
 ## Acknowledgments
 
