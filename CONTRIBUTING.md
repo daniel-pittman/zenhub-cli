@@ -15,7 +15,7 @@ Open a regular [GitHub issue](https://github.com/daniel-pittman/zenhub-cli/issue
    - `bash -n zh`
    - `python -m py_compile mcp_server.py zh_api.py zh_graphql_ops.py similarity.py`
    - `python -m pytest tests/`
-3. Open the PR against `develop`. The `main` branch only receives release PRs from `develop` (it's the stable line that the tags point at).
+3. Open the PR against `develop`. The `main` branch only receives release PRs from `develop` (it's the stable line that the tags point at). A release bumps `VERSION` and `CITATION.cff` together, setting the citation's `version` and `date-released`; `tests/test_citation_cff.py` fails while the two versions differ, because Zenodo copies CITATION.cff into the DOI record it mints for each release.
 4. Address review feedback. Once approved and CI passes, a maintainer will merge.
 
 The first time an outside contributor opens a PR, GitHub holds Actions execution pending maintainer approval — this is the "Require approval for all outside collaborators" gate documented in [`SECURITY.md` §1](SECURITY.md). The PR is fine; it just may sit briefly before workflows start.
