@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it using the metadata in this file."
+type: software
+title: "zenhub-cli (zh): a command-line interface and MCP server for ZenHub"
+abstract: >-
+  zh is a command-line interface and Model Context Protocol (MCP) server for
+  ZenHub. It manages issues, pipelines, sprints, epics, releases and the
+  planning hierarchy from the terminal or from an AI assistant, using
+  ZenHub's GraphQL API with GitHub as the source of truth for issue state.
+authors:
+  - given-names: Daniel
+    family-names: Pittman
+    orcid: "https://orcid.org/0000-0002-0888-3587"
+version: 2.9.0
+date-released: "2026-11-25"
+license: MIT
+repository-code: "https://github.com/daniel-pittman/zenhub-cli"
+url: "https://github.com/daniel-pittman/zenhub-cli"
+keywords:
+  - zenhub
+  - cli
+  - mcp
+  - model-context-protocol
+  - project-management
+  - issue-tracking
+  - agile

@@ -1140,6 +1140,10 @@ Security issues go through [`SECURITY.md`](SECURITY.md), not the public tracker.
 
 This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
 
+## Citing
+
+If you use `zh` in research or teaching, cite it with the metadata in [`CITATION.cff`](CITATION.cff). GitHub's "Cite this repository" button, in the About panel, formats it as APA or BibTeX.
+
 ## Acknowledgments
 
 - Built for use with [ZenHub](https://www.zenhub.com/)
