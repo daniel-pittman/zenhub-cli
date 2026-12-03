@@ -11,8 +11,8 @@ authors:
   - given-names: Daniel
     family-names: Pittman
     orcid: "https://orcid.org/0000-0002-0888-3587"
-version: 2.9.0
-date-released: "2026-11-25"
+version: 2.9.1
+date-released: "2026-12-03"
 license: MIT
 repository-code: "https://github.com/daniel-pittman/zenhub-cli"
 url: "https://github.com/daniel-pittman/zenhub-cli"
