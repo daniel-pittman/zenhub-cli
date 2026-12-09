@@ -681,7 +681,7 @@ jobs:
       # reports, and the review would post its checklist with no findings.
       - name: Run Claude code review
         id: claude-review
-        uses: anthropics/claude-code-action@b316733c35db57a22f891345e735bf74e2ed4ac8 # v1.0.291
+        uses: anthropics/claude-code-action@9f8ede8e419ef9c96137a6e6da7e943d25a08412 # v1.0.292
         env:
           CLAUDE_CODE_SUBPROCESS_ENV_SCRUB: "1"
           CLAUDE_CODE_DISABLE_BACKGROUND_TASKS: "1"
@@ -933,7 +933,7 @@ jobs:
       # mode, where a safety review can approve a tool no allow rule covers.
       - name: Extract the merge verdict
         id: extract
-        uses: anthropics/claude-code-action@b316733c35db57a22f891345e735bf74e2ed4ac8 # v1.0.291
+        uses: anthropics/claude-code-action@9f8ede8e419ef9c96137a6e6da7e943d25a08412 # v1.0.292
         env:
           # Strips Anthropic, cloud and Actions credentials (the OAuth token,
           # the OIDC request token) from the environment of the processes the
